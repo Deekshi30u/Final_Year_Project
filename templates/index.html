@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALI + Kidney Mortality Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>Integrated Mortality Prediction</h1>
+      <p class="subtitle">ALI first, then kidney branch if kidney issue is present.</p>
+
+      <form id="predict-form">
+        <h2>Patient Information</h2>
+        <div class="row">
+          <label>Kidney Issue?
+            <select name="kidney_issue" id="kidney-issue" required>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>Neutrophils (k/uL) <input type="number" step="any" min="0" name="neutrophils" required></label>
+          <label>Lymphocytes(k/uL) <input type="number" step="any" min="0" name="lymphocytes" required></label>
+          <label>BMI (kg/m^2) <input type="number" step="any" min="0" name="BMI" required></label>
+          <label>Albumin (g/dL) <input type="number" step="any" min="0" name="albumin" required></label>
+          <label>Anchor Age (years) <input type="number" step="any" min="0" name="anchor_age" required></label>
+          <label>Age (years) <input type="number" step="any" min="0" name="age" required></label>
+          <label>Readmission Count (number) <input type="number" step="any" min="0" name="readmission_count" required></label>
+          <label>Stay Days (days) <input type="number" step="any" min="0" name="stay_days" required></label>
+          <label class="kidney-field">Creatinine (mg/dL) <input type="number" step="any" min="0" name="creatinine" required></label>
+          <label class="kidney-field">BUN (mg/dL) <input type="number" step="any" min="0" name="bun" required></label>
+          <label class="kidney-field">Sodium (mEq/L) <input type="number" step="any" min="0" name="sodium" required></label>
+          <label class="kidney-field">Potassium (mEq/L) <input type="number" step="any" min="0" name="potassium" required></label>
+          <label class="kidney-field">Heart Rate (bpm) <input type="number" step="any" min="0" name="heart_rate" required></label>
+          <label class="kidney-field">SPO2 (%) <input type="number" step="any" min="0" name="spo2" required></label>
+          <label class="kidney-field">Systolic BP (mmHg) <input type="number" step="any" min="0" name="systolic_bp" required></label>
+          <label class="kidney-field">Diastolic BP <input type="number" step="any" min="0" name="diastolic_bp" required></label>
+        </div>
+
+        <div class="row">
+          <label>Gender
+            <select name="gender" required>
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Predict Final Risk</button>
+          <button type="button" id="sample-btn" class="secondary">Load Sample Values</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card result-card">
+      <h2>Prediction Output</h2>
+      <div id="status" class="status">Fill patient details and submit.</div>
+      <div id="result" class="result hidden">
+        <p><strong>ALI Probability:</strong> <span id="ali_probability"></span></p>
+        <p><strong>ALI Label:</strong> <span id="ali_risk_label"></span></p>
+        <p id="kidney_prob_row"><strong>Kidney Probability:</strong> <span id="kidney_probability"></span></p>
+        <p id="kidney_label_row"><strong>Kidney Label:</strong> <span id="kidney_risk_label"></span></p>
+       <!--   <p><strong>Final Probability:</strong> <span id="final_probability"></span></p>  -->
+        <p><strong>Final Risk:</strong> <span id="final_risk_label" class="badge"></span></p>
+      </div>
+      <div id="error" class="error hidden"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

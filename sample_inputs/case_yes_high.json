@@ -1,0 +1,22 @@
+{
+  "kidney_issue": "yes",
+  "patient": {
+    "neutrophils": 7.652,
+    "lymphocytes": 0.835,
+    "BMI": 26.889,
+    "albumin": 4.852,
+    "anchor_age": 63,
+    "age": 63,
+    "readmission_count": 4,
+    "stay_days": 17,
+    "gender": "F",
+    "creatinine": 5.048,
+    "bun": 83.691,
+    "sodium": 121.937,
+    "potassium": 5.364,
+    "heart_rate": 150.209,
+    "spo2": 85.23,
+    "systolic_bp": 97.848,
+    "diastolic_bp": 70.522
+  }
+}

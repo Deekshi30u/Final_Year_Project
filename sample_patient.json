@@ -1,0 +1,19 @@
+{
+  "neutrophils": 6.2,
+  "lymphocytes": 1.4,
+  "BMI": 23.0,
+  "albumin": 3.4,
+  "anchor_age": 66,
+  "age": 66,
+  "readmission_count": 1,
+  "stay_days": 5,
+  "gender": "M",
+  "creatinine": 1.8,
+  "bun": 40,
+  "sodium": 136,
+  "potassium": 4.8,
+  "heart_rate": 95,
+  "spo2": 94,
+  "systolic_bp": 105,
+  "diastolic_bp": 62
+}
